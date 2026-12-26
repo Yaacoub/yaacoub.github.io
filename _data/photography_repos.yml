@@ -1,55 +1,80 @@
-- name: "Prague"
+- id: 1
+  name: "Prague"
   date: "2025-04"
   url: "https://github.com/Yaacoub-Organisation/photography-prague"
 
-- name: "Miribel"
-  date: "2025-08"
-  url: "https://github.com/Yaacoub-Organisation/photography-miribel"
-
-- name: "Bucharest"
+- id: 2
+  name: "Bucharest"
   date: "2025-08"
   url: "https://github.com/Yaacoub-Organisation/photography-bucharest"
 
-- name: "Peleş Castle"
+- id: 3
+  name: "Miribel"
+  date: "2025-08"
+  url: "https://github.com/Yaacoub-Organisation/photography-miribel"
+
+- id: 4
+  name: "Peleş Castle"
   date: "2025-08"
   url: "https://github.com/Yaacoub-Organisation/photography-peles-castle"
 
-- name: "Sitges"
+- id: 5
+  name: "Sitges"
   date: "2026-02"
   url: "https://github.com/Yaacoub-Organisation/photography-sitges"
 
-- name: "Tibidabo"
+- id: 6
+  name: "Tibidabo"
   date: "2026-02"
   url: "https://github.com/Yaacoub-Organisation/photography-tibidabo"
 
-- name: "Les Corts"
+- id: 7
+  name: "Les Corts"
   date: "2026-03"
   url: "https://github.com/Yaacoub-Organisation/photography-les-corts"
 
-- name: "Montserrat"
+- id: 8
+  name: "Montserrat"
   date: "2026-03"
   url: "https://github.com/Yaacoub-Organisation/photography-montserrat"
 
-- name: "Sants-Montjuïc"
+- id: 9
+  name: "Sants-Montjuïc"
   date: "2026-03"
   url: "https://github.com/Yaacoub-Organisation/photography-sants-montjuic"
 
-- name: "Eixample"
+- id: 10
+  name: "Eixample"
   date: "2026-04"
   url: "https://github.com/Yaacoub-Organisation/photography-eixample"
 
-- name: "Gràcia"
+- id: 11
+  name: "Gràcia"
   date: "2026-04"
   url: "https://github.com/Yaacoub-Organisation/photography-gracia"
 
-- name: "Ciutat Vella"
+- id: 12
+  name: "Ciutat Vella"
   date: "2026-05"
   url: "https://github.com/Yaacoub-Organisation/photography-ciutat-vella"
 
-- name: "Sant Martí"
+- id: 13
+  name: "Sant Martí"
   date: "2026-05"
   url: "https://github.com/Yaacoub-Organisation/photography-sant-marti"
 
-- name: "Lyon"
+- id: 14
+  name: "Hauts-de-Seine"
+  date: "2026-10"
+  url: "https://github.com/Yaacoub-Organisation/photography-hauts-de-seine"
+
+- id: 15
+  name: "Lyon"
   date: "2026-10"
   url: "https://github.com/Yaacoub-Organisation/photography-lyon"
+
+- id: 16
+  name: "Villeurbanne"
+  date: "2026-10"
+  url: "https://github.com/Yaacoub-Organisation/photography-villeurbanne"
+

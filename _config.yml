@@ -25,7 +25,7 @@ defaults:
 lang: "en"
 permalink: /:categories/:title/
 title: "Yaacoub"
-description: "Peter Yaacoub's portfolio of iOS, iPadOS, and macOS apps, plus articles on Swift, app development, and design."
+description: "Peter Yaacoub's portfolio of Apple apps, web and open-source projects, and articles on software development and personal opinions."
 url: "https://yaacoub.github.io"
 url_portfolio: "https://yaacoub.github.io/about/"
 

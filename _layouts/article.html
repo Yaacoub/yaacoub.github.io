@@ -1,6 +1,5 @@
 ---
 layout: "default"
-nav_theme: "blurred"
 stylesheet: "article"
 type: "article"
 ---
@@ -19,7 +18,6 @@ type: "article"
 					{% else %}
 					<p class="style-detail-1"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date_to_long_string }}</time></p>
 					{% endif %}
-					<hr>
 					{% if page.categories.last != "privacy" %}
 					<div class="social">
 						{%- capture social-email -%}mailto:?subject={{ page.title }}&body={{ page.url | absolute_url }}{%- endcapture -%}

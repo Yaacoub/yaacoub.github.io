@@ -15,8 +15,12 @@ type: "website"
 					<a class="plain" href="{{ post.url }}">
 						<figure aria-label="Thumbnail"><img alt="" src="/-assets/images/articles/{{ post.categories | last | slugify }}/{{ post.title | slugify }}/hero.webp"></figure>
 						<header>
+							{% assign words = post.categories | last | split: "-" %}
+							{% capture capitalized_category %}
+								{% for word in words %}{{ word | capitalize | append: " " }}{% unless forloop.last %} {% endunless %}{% endfor %}
+							{% endcapture %}
 							<p class="style-title-1">{{ post.title }}</p>
-							<p class="style-detail-1">{{ post.categories | last | replace: "-", " " | capitalize }} • <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string }}</time></p>
+							<p class="style-detail-1">{{ capitalized_category | strip }} • <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string }}</time></p>
 						</header>
 					</a>
 					{%- endfor %}

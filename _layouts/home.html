@@ -1,25 +1,25 @@
 ---
 layout: "default"
-nav_theme: "blurred"
 stylesheet: "home"
 type: "website"
 ---
 
 {%- assign posts = site.posts | where_exp: "post", "post.categories contains 'articles'" -%}
 
-		<script defer="" src="/-scripts/home.js"></script>
-		<div class="no-js" id="cursor"></div>
 		<section class="hero">
 			<div>
+				<figure aria-label="Profile Picture"><img alt="" fetchpriority="high" src="/-assets/images/profile.webp"></figure>
 				<header>
-					<h1>{{ site.name.first | escape }} {{ site.name.last | escape }}</h1>
+					<div>
+						<figure aria-label="{{ site.name.first | escape }}" class="name-image"><img alt="" class="color-adjustable" fetchpriority="high" src="/-assets/images/home/peter.webp"></figure>
+						<h1>{{ site.name.last | escape }}</h1>
+					</div>
 					<p class="style-subheading-1">{{ site.data.copy_about.subheading }}</p>
 					<a aria-label="Learn more about Peter Yaacoub" class="link-with-symbol style-link-1" href="about/">
 						<span>Learn more</span>
 						<img alt="" src="/-assets/symbols/chevron-right.svg">
 					</a>
 				</header>
-				<figure aria-label="Profile Picture"><img alt="" fetchpriority="high" src="/-assets/images/profile.webp"></figure>
 			</div>
 		</section>
 		<section class="list">
@@ -27,15 +27,18 @@ type: "website"
 			<div>
 				<header>
 					<h2>Featured articles</h2>
-					<hr>
 				</header>
 				<div class="grid">
 				{%- for post in posts limit: 3 %}
 					<a class="plain" href="{{ post.url }}">
 						<figure aria-label="Thumbnail"><img alt="" loading="lazy" src="/-assets/images/articles/{{ post.categories | last | slugify }}/{{ post.title | slugify }}/hero.webp"></figure>
 						<header>
+							{% assign words = post.categories | last | split: "-" %}
+							{% capture capitalized_category %}
+								{% for word in words %}{{ word | capitalize | append: " " }}{% unless forloop.last %} {% endunless %}{% endfor %}
+							{% endcapture %}
 							<p class="style-title-1">{{ post.title }}</p>
-							<p class="style-detail-1">{{ post.categories | last | replace: "-", " " | capitalize }} • <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string }}</time></p>
+							<p class="style-detail-1">{{ capitalized_category | strip }} • <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_long_string }}</time></p>
 						</header>
 					</a>
 				{%- endfor %}
@@ -50,7 +53,6 @@ type: "website"
 			<div>
 				<header>
 					<h2>Featured apps</h2>
-					<hr>
 				</header>
 				<div class="grid">
 				{%- for app in site.data.apps limit: 3 %}
@@ -73,7 +75,7 @@ type: "website"
 		<section class="newsletter">
 			<div>
 				<div>
-					<h2>Let's stay in touch</h2>
+					<h2>Stay in touch</h2>
 					<p class="style-subheading-1">I share my latest updates directly to your inbox, for free!</p>
 					<iframe src="https://yaacoub.substack.com/embed?transparent=1" height="150" style="border: 0; background: transparent" frameborder="0" scrolling="no"></iframe>
 				</div>

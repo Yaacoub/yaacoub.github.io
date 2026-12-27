@@ -13,14 +13,17 @@ article header .style-subheading-1 {
 }
 
 article .body p img {
+	border-color: var(--color-element-background-tertiary);
 	border-radius: var(--border-radius);
+	border-style: solid;
+	border-width: var(--border-width);
 }
 
 article .form {
-	border-color: var(--color-element-separator);
+	border-color: var(--color-element-background-tertiary);
 	border-radius: var(--border-radius);
 	border-style: solid;
-	border-width: 1px;
+	border-width: var(--border-width);
 	height: calc(var(--media-height-m) / 2);
 	width: 100%;
 }
@@ -34,8 +37,8 @@ article .social {
 }
 
 article .social figure {
-	height: var(--symbol-s);
-	width: var(--symbol-s);
+	height: var(--symbol-xs);
+	width: var(--symbol-xs);
 }
 
 

@@ -60,4 +60,37 @@ function suppressInitialNavHover() {
 	});
 }
 
+
+
+// Nav Hover Scroll Behavior
+
+let navHoverScrolledFromTop = false;
+
+function scrollBeforeShowingSubmenu() {
+	const resetScrollAfterDismissal = () => {
+		requestAnimationFrame(() => {
+			if (!navHoverScrolledFromTop) return;
+			if (document.querySelector("nav .nav-item.has-submenu:is(:hover, :has(:focus-visible))")) return;
+
+			navHoverScrolledFromTop = false;
+			if (window.scrollY === 1) window.scrollTo({ top: 0, behavior: "instant" });
+		});
+	};
+
+	document.querySelectorAll("nav .nav-item.has-submenu").forEach((item) => {
+		item.addEventListener("pointerenter", () => {
+			if (window.scrollY !== 0) return;
+
+			item.classList.add("suppress-hover");
+			window.scrollTo({ top: 1, behavior: "instant" });
+			navHoverScrolledFromTop = window.scrollY === 1;
+			requestAnimationFrame(() => item.classList.remove("suppress-hover"));
+		});
+
+		item.addEventListener("pointerleave", resetScrollAfterDismissal);
+		item.addEventListener("focusout", resetScrollAfterDismissal);
+	});
+}
+
 document.addEventListener("DOMContentLoaded", suppressInitialNavHover);
+document.addEventListener("DOMContentLoaded", scrollBeforeShowingSubmenu);

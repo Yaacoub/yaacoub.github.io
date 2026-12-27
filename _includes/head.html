@@ -1,6 +1,6 @@
 {%- assign app = site.data.apps | where: "name", page.app | first -%}
-{%- assign theme_color_dark = "#141414" -%}
-{%- assign theme_color_light = "#fafefd" -%}
+{%- assign theme_color_dark = "hsl(0, 0%, 6%)" -%}
+{%- assign theme_color_light = "hsl(46, 1%, 90%)" -%}
 {%- capture image -%}/-assets/images/{{ page.image }}{% endcapture %}
 
 {%- capture description -%}{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}{%- endcapture -%}
@@ -73,8 +73,8 @@
 
 	{% if page.layout == "home" or page.layout == "about" %}<link rel="preload" as="image" href="/-assets/images/profile.webp" type="image/webp" fetchpriority="high">{% endif %}
 	{% if page.layout == "home" %}
-	<link rel="preload" as="font" href="/-assets/fonts/ClashDisplay-Variable.woff2" type="font/woff2" crossorigin>
-	<link rel="preload" as="font" href="/-assets/fonts/Montserrat-Variable.woff2" type="font/woff2" crossorigin>
+	<link rel="preload" as="font" href="/-assets/fonts/Subjectivity-Bold.woff2" type="font/woff2" crossorigin>
+	<link rel="preload" as="font" href="/-assets/fonts/Figtree-Variable.woff2" type="font/woff2" crossorigin>
 	{% endif %}
 
 
@@ -127,10 +127,16 @@
 
 
 
-	<!-- Stylesheets & Scripts -->
+	<!-- Stylesheets -->
 
 	<link rel="stylesheet" href="/-stylesheets/-global.css">
 	{% if layout.stylesheet != nil %}<link rel="stylesheet" href="/-stylesheets/{{ layout.stylesheet }}.css">{% endif %}
+
+
+
+	<!-- Scripts -->
+
 	<script defer src="/-scripts/-global.js"></script>
+	{% if layout.script != nil %}<script defer src="/-scripts/{{ layout.script }}.js"></script>{% endif %}
 
 </head>

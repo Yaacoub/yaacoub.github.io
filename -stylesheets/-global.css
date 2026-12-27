@@ -2,17 +2,19 @@
 
 :root {
 
-	--color-element-background-primary: #FAFEFD; 				/* Luminous Alabaster */
-	--color-element-background-primary-alternate: #141414FE;	/* Sombre Jet */
-	--color-element-background-secondary: #C2CDD140;			/* Pale Onix 25 */
-	--color-element-background-secondary-alternate: #141414F2;	/* Sombre Jet 95 */
-	--color-element-background-tertiary: #FAFEFDBF;			/* Luminous Alabaster 75 */
-	--color-element-label-primary: #141414;					/* Sombre Jet */
-	--color-element-label-primary-alternate: #FAFEFDFE; 		/* Luminous Alabaster */
-	--color-element-label-secondary: #141414BF;				/* Sombre Jet 75 */
-	--color-element-label-secondary-alternate: #C2CDD1;		/* Pale Onix */
-	--color-element-link: #009CDF;								/* Blue Onix */
-	--color-element-separator: #C2CDD1; 						/* Pale Onix */
+	/* Target: 1.10:1 contrast ratio between levels */
+
+	--color-system-light-primary: hsl(46, 1%, 90%);						/* Pale Alabaster */
+	--color-system-light-secondary: hsl(46, 1%, 86%);						/* Pale Alabaster Shade 1 */
+	--color-system-light-tertiary: hsl(46, 1%, 82%);						/* Pale Alabaster Shade 2 */
+	--color-system-light-primary-transparent: hsla(46, 1%, 90%, 0.75);		/* Pale Alabaster Transparent 1 */
+	--color-system-light-secondary-transparent: hsla(46, 1%, 86%, 0.75);	/* Pale Alabaster Transparent 2 */
+
+	--color-system-dark-primary: hsl(0, 0%, 6%);							/* Onyx */
+	--color-system-dark-secondary: hsl(0, 0%, 10%);						/* Onyx Tint 1 */
+	--color-system-dark-tertiary: hsl(0, 0%, 14%);							/* Onyx Tint 2 */
+	--color-system-dark-primary-transparent: hsla(0, 0%, 6%, 0.75);		/* Onyx Transparent 1 */
+	--color-system-dark-secondary-transparent: hsla(0, 0%, 10%, 0.75);		/* Onyx Transparent 2 */
 
 	--color-system-blue: #009CDF;
 	--color-system-green: #5EBD3E;
@@ -21,18 +23,24 @@
 	--color-system-red: #E23838;
 	--color-system-yellow: #FFB900;
 
-	--font-clash-display: "Clash Display", "Montserrat", Arial, sans-serif;
+	--color-element-background-primary: var(--color-system-light-primary);
+	--color-element-background-secondary: var(--color-system-light-secondary);
+	--color-element-background-tertiary: var(--color-system-light-tertiary);
+	--color-element-background-transparent: var(--color-system-light-secondary-transparent);
+	--color-element-foreground-primary: var(--color-system-dark-primary);
+	--color-element-foreground-secondary: var(--color-system-dark-tertiary);
+	--color-element-link: var(--color-system-blue);
+
+	--font-subjectivity: "Subjectivity", "Figtree", Arial, sans-serif;
 	--font-libre-baskerville: "Libre Baskerville", "Times New Roman", serif;
-	--font-montserrat: "Montserrat", Arial, sans-serif;
-	--font-nunito-sans: "Nunito Sans", "Open Sans", Arial, sans-serif;
-	--font-roboto-mono: "Roboto Mono", monospace;
+	--font-figtree: "Figtree", Arial, sans-serif;
+	--font-lab-mono: "Lab Mono", monospace;
 
 	--app-icon-size-s: 50px;
 	--app-icon-size-m: 80px;
 	--app-icon-size-l: 100px;
 
-	--font-size-s: 12px;
-	--font-size-m: 14px;
+	--font-size-m: 16px;
 
 	--media-height-xxs: 80px;
 	--media-height-xs: 120px;
@@ -45,16 +53,19 @@
 	--padding-m: 40px;
 	--padding-l: 80px;
 
-	--symbol-xs: 16px;
-	--symbol-s: 20px;
+	--symbol-xxs: 16px;
+	--symbol-xs: 20px;
+	--symbol-s: 24px;
 	--symbol-m: 75px;
 	--symbol-l: 100px;
 
 	--content-width-article: 600px;
 	--content-width-normal: 1000px;
 	
-	--blur-radius: 25px;
-	--border-radius: 10px;
+	--blur-radius: 10px;
+	--border-radius: 0px;
+	--border-radius-app: 25%;
+	--border-width: 2px;
 	--grid-item-height: 480px;
 	--hero-image-max-width: 200px;
 	--nav-default-height: 50px;
@@ -63,22 +74,12 @@
 	--transition-time: 0.25s;
 
 	font-size: var(--font-size-m);
-	text-size-adjust: none;
-	-webkit-text-size-adjust: none;
 
 }
 
 
 
 /* Fonts */
-
-@font-face {
-	font-display: swap;
-	font-family: "Clash Display";
-	font-style: normal;
-	font-weight: 400 700;
-	src: url("/-assets/fonts/ClashDisplay-Variable.woff2") format("woff2");
-}
 
 @font-face {
 	font-display: swap;
@@ -90,34 +91,34 @@
 
 @font-face {
 	font-display: swap;
-	font-family: "Montserrat";
+	font-family: "Figtree";
 	font-style: normal;
-	font-weight: 400 700;
-	src: url("/-assets/fonts/Montserrat-Variable.woff2") format("woff2");
+	font-weight: 300 900;
+	src: url("/-assets/fonts/Figtree-Variable.woff2") format("woff2");
 }
 
 @font-face {
 	font-display: swap;
-	font-family: "Nunito Sans";
-	font-style: normal;
-	font-weight: 400 700;
-	src: url("/-assets/fonts/NunitoSans-Variable.woff2") format("woff2");
+	font-family: "Figtree";
+	font-style: italic;
+	font-weight: 300 900;
+	src: url("/-assets/fonts/Figtree-Italic-Variable.woff2") format("woff2");
 }
 
 @font-face {
 	font-display: swap;
-	font-family: "Roboto Mono";
+	font-family: "Lab Mono";
 	font-style: normal;
-	font-weight: 400 700;
-	src: url("/-assets/fonts/RobotoMono-Variable.woff2") format("woff2");
+	font-weight: 400;
+	src: url("/-assets/fonts/LabMono-Regular.woff2") format("woff2");
 }
 
 @font-face {
 	font-display: swap;
 	font-family: "Subjectivity";
 	font-style: normal;
-	font-weight: 900;
-	src: url(/-assets/fonts/Subjectivity-Black.woff2) format("woff2");
+	font-weight: 800;
+	src: url(/-assets/fonts/Subjectivity-Bold.woff2) format("woff2");
 }
 
 
@@ -125,13 +126,13 @@
 /* Elements */
 
 ::selection {
-	color: var(--color-element-label-primary-alternate);
-	background: var(--color-element-background-primary-alternate);
+	color: var(--color-element-background-primary);
+	background: var(--color-element-foreground-primary);
 }
 
 ::-moz-selection {
-	color: var(--color-element-label-primary-alternate);
-	background: var(--color-element-background-primary-alternate);
+	color: var(--color-element-background-primary);
+	background: var(--color-element-foreground-primary);
 }
 
 * {
@@ -165,7 +166,7 @@ a.animation-opacity:hover figure {
 }
 
 a.plain {
-	color: var(--color-element-label-primary);
+	color: var(--color-element-foreground-primary);
 }
 
 a.plain:hover {
@@ -175,6 +176,7 @@ a.plain:hover {
 article {
 	display: grid;
 	justify-items: center;
+	overflow-x: clip;
 	row-gap: var(--padding-m);
 }
 
@@ -213,29 +215,35 @@ article .body {
 }
 
 article .body a, article .body p, article .body ol, article .body ul {
-	font-family: var(--font-nunito-sans);
-	font-size: 1.2rem;
-	line-height: 1.5;
+	font-family: var(--font-figtree);
+	font-size: 1rem;
 	text-align: justify;
 	word-break: break-word;
 }
 
 blockquote p {
-	color: var(--color-element-label-secondary);
-	border-color: var(--color-element-separator);
+	color: var(--color-element-foreground-secondary);
+	border-color: var(--color-element-background-tertiary);
 	border-left-style: solid;
-	border-width: var(--padding-xxs);
+	border-width: var(--border-width);
 	font-family: var(--font-libre-baskerville) !important;
 	padding: var(--padding-xs) 0 var(--padding-xs) var(--padding-s);
 }
 
 body {
+	background-attachment: scroll;
+	background-blend-mode: normal;
 	background-color: var(--color-element-background-primary);
-	color: var(--color-element-label-primary);
+	background-image: url("/-assets/images/texture-light.webp");
+	background-position: 0 0;
+	background-repeat: repeat;
+	background-size: 25% auto;
+	color: var(--color-element-foreground-primary);
 	display: flex;
-	font-family: var(--font-montserrat);
+	font-family: var(--font-figtree);
 	flex-direction: column;
 	justify-content: space-between;
+	line-height: 1.5;
 	min-height: 100dvh;
 }
 
@@ -260,21 +268,21 @@ body:has(> nav .nav-item.has-submenu.suppress-hover:hover)::before {
 }
 
 code {
-	font-family: var(--font-roboto-mono);
+	font-family: var(--font-lab-mono);
 }
 
 code:not(p code)::selection, code > *:not(p code)::selection {
-	color: var(--color-element-label-primary);
+	color: var(--color-element-foreground-primary);
 	background: var(--color-element-background-primary);
 }
 
 code:not(p code)::-moz-selection, code > *:not(p code)::-moz-selection {
-	color: var(--color-element-label-primary);
+	color: var(--color-element-foreground-primary);
 	background: var(--color-element-background-primary);
 }
 
 figcaption {
-	color: var(--color-element-label-secondary);
+	color: var(--color-element-foreground-secondary);
 	font-weight: bold;
 	padding-top: var(--padding-xs);
 }
@@ -296,29 +304,29 @@ figure img {
 }
 
 h1, h2, h3, h4, h5, h6 {
-	font-family: var(--font-clash-display);
+	font-family: var(--font-figtree);
 	font-weight: bold;
-	letter-spacing: 2px;
+	line-height: 1.15;
 	text-wrap: balance;
 	word-break: break-word;
 }
 
 h1 {
-	font-size: 4rem;
+	font-size: clamp(2.25rem, 5vw, 3rem);
 }
 
 h2 {
-	font-size: 3rem;
+	font-size: clamp(1.75rem, 3.7vw, 2.2rem);
 }
 
 h3 {
-	font-size: 2rem;
+	font-size: clamp(1.25rem, 2.4vw, 1.4rem);
 }
 
 hr {
-	border-color: var(--color-element-separator);
+	border-color: var(--color-element-background-tertiary);
 	border-style: solid;
-	border-width: 0 1px 1px 1px;
+	border-width: 0 var(--border-width) var(--border-width) var(--border-width);
 	margin: 0;
 	width: 100%;
 }
@@ -387,9 +395,9 @@ section.error-404 {
 
 table, td, th {
 	border-collapse: collapse;
-	border-color: var(--color-element-separator);
+	border-color: var(--color-element-background-tertiary);
 	border-style: solid;
-	border-width: 1px;
+	border-width: var(--border-width);
 }
 
 td, th {
@@ -421,8 +429,8 @@ footer hr {
 }
 
 footer figure {
-	height: var(--symbol-xs);
-	width: var(--symbol-xs);
+	height: var(--symbol-xxs);
+	width: var(--symbol-xxs);
 }
 
 footer .directory {
@@ -471,7 +479,7 @@ footer .legal > div > div:last-of-type {
 }
 
 footer .style-navigation-link-1, footer .style-navigation-link-2, footer .style-navigation-link-4 {
-	color: var(--color-element-label-primary);
+	color: var(--color-element-foreground-primary);
 }
 
 
@@ -486,12 +494,19 @@ body > nav {
 
 nav {
 	align-items: center;
-	background-color: var(--color-element-background-primary-alternate);
+	backdrop-filter: blur(var(--blur-radius));
+	-webkit-backdrop-filter: blur(var(--blur-radius));
+	background-color: var(--color-element-background-secondary);
 	display: flex;
 	flex-direction: column;
 	gap: var(--padding-s);
 	justify-content: center;
 	padding: var(--padding-xs);
+	transition: background-color var(--transition-time);
+}
+
+nav:has(.nav-item.has-submenu:not(.suppress-hover):hover, .nav-item.has-submenu :focus-visible) {
+	background-color: var(--color-element-background-secondary);
 }
 
 nav a {
@@ -508,33 +523,22 @@ nav > div {
 	width: min(100dvw - var(--padding-l), var(--content-width-normal));
 }
 
+nav div.logo {
+	align-self: flex-start;
+}
+
 nav div.logo, nav div.spacer {
 	display: flex;
 	flex: 1 1 0;
 }
 
 nav div.logo figure {
+	aspect-ratio: 1;
 	height: var(--symbol-s);
-	width: var(--symbol-s);
 }
 
 nav div.logo figure img {
 	object-fit: contain;
-}
-
-nav.blurred {
-	backdrop-filter: blur(var(--blur-radius));
-	-webkit-backdrop-filter: blur(var(--blur-radius));
-	background-color: var(--color-element-background-primary);
-	transition: background-color var(--transition-time);
-}
-
-nav.blurred:has(.nav-item.has-submenu:not(.suppress-hover):hover, .nav-item.has-submenu :focus-visible) {
-	background-color: var(--color-element-background-primary);
-}
-
-nav.blurred .style-navigation-link-1 {
-	color: var(--color-element-label-primary);
 }
 
 nav .directory {
@@ -590,6 +594,14 @@ nav .nav-item.has-submenu.suppress-hover:hover .submenu {
 	pointer-events: none;
 }
 
+nav .style-navigation-link-1 {
+	color: var(--color-element-foreground-primary);
+}
+
+nav .style-navigation-link-3 {
+	color: var(--color-element-foreground-secondary);
+}
+
 
 
 /* Section App Hero */
@@ -622,16 +634,15 @@ section.app-hero header a {
 	display: flex;
 }
 
-section.app-hero header h2 {
-	font-size: 2rem;
-}
-
 section.app-hero figure img {
 	object-fit: contain;
 }
 
 section.app-hero figure.icon {
-	border-radius: 25%;
+	border-color: var(--color-element-background-tertiary);
+	border-radius: var(--border-radius-app);
+	border-style: solid;
+	border-width: var(--border-width);
 	height: var(--app-icon-size-m);
 	width: var(--app-icon-size-m);
 }
@@ -652,7 +663,7 @@ section.app-hero figure.screenshots img {
 /* Section Collection */
 
 section.collection > div {
-	column-gap: var(--padding-l);
+	column-gap: var(--padding-s);
 	grid-template-columns: repeat(6, 1fr);
 	row-gap: var(--padding-m);
 	text-align: center;
@@ -729,16 +740,15 @@ section.list > div > header {
 	grid-row: 1;
 }
 
-section.list > div > header hr {
-	margin-top: var(--padding-m);
-}
-
 section.list > div .link-with-symbol {
 	grid-row: "foot";
 }
 
 section.list figure {
-	border-radius: 10%;
+	border-color: var(--color-element-background-tertiary);
+	border-radius: var(--border-radius);
+	border-style: solid;
+	border-width: var(--border-width);
 	height: var(--media-height-xs);
 	width: var(--media-height-xs);
 }
@@ -909,7 +919,10 @@ section.tiles .item-small-complex header {
 /* Classes */
 
 .app-tiles figure {
-	border-radius: 25%;
+	border-color: var(--color-element-background-tertiary);
+	border-radius: var(--border-radius-app);
+	border-style: solid;
+	border-width: var(--border-width);
 }
 
 .link-with-symbol {
@@ -932,14 +945,12 @@ section.tiles .item-small-complex header {
 }
 
 .style-detail-1 {
-	color: var(--color-sombre-jet-75);
-	text-transform: capitalize;
+	color: var(--color-element-foreground-secondary);
 }
 
 .style-footer-1 {
-	color: var(--color-element-label-primary);
-	font-size: 0.75rem;
-	opacity: 0.75;
+	color: var(--color-element-foreground-secondary);
+	font-size: 0.8rem;
 }
 
 .style-link-1 {
@@ -947,27 +958,27 @@ section.tiles .item-small-complex header {
 }
 
 .style-navigation-link-1 {
-	color: var(--color-element-label-primary-alternate);
+	color: var(--color-system-light-primary);
 }
 
 .style-navigation-link-2 {
-	color: var(--color-element-label-primary-alternate);
+	color: var(--color-system-light-primary);
 	font-weight: bold;
 }
 
 .style-navigation-link-3 {
-	color: var(--color-element-label-secondary-alternate);
+	color: var(--color-system-light-secondary);
 	opacity: 80%;
 }
 
 .style-navigation-link-4 {
-	color: var(--color-element-label-primary-alternate);
-	font-size: 0.75rem;
+	color: var(--color-system-light-primary);
+	font-size: 0.8rem;
 }
 
 .style-notice-1 {
 	color: var(--color-system-yellow);
-	font-size: 0.75rem;
+	font-size: 0.8rem;
 	font-weight: bold;
 	text-transform: uppercase;
 }
@@ -980,7 +991,7 @@ section.tiles .item-small-complex header {
 }
 
 .style-subheading-1 {
-	font-size: 1.6rem;
+	font-size: 1.4rem;
 }
 
 .style-subheading-2 {
@@ -988,7 +999,7 @@ section.tiles .item-small-complex header {
 }
 
 .style-title-1 {
-	font-size: 1.2rem;
+	font-size: 1.4rem;
 	font-weight: bold;
 }
 
@@ -1003,10 +1014,13 @@ section.tiles .item-small-complex header {
 /* Rouge Highlighter Classes */
 
 div.highlighter-rouge {
-	background: var(--color-element-background-primary-alternate);
+	background: var(--color-system-dark-primary);
+	border-color: var(--color-element-background-tertiary);
 	border-radius: var(--border-radius);
-	color: var(--color-element-label-primary-alternate);
-	font-size: 0.9rem;
+	border-style: solid;
+	border-width: var(--border-width);
+	color: var(--color-system-light-primary);
+	font-size: 0.8rem;
 	overflow: hidden;
 	tab-size: 4;
 	-moz-tab-size: 4;
@@ -1047,7 +1061,6 @@ what are you even doing? */
 	}
 
 	section.collection > div {
-		column-gap: var(--padding-l);
 		grid-template-columns: repeat(3, 1fr);
 	}
 	
@@ -1072,7 +1085,6 @@ what are you even doing? */
 @media only screen and (max-width: 700px) {
 
 	:root {
-		font-size: var(--font-size-s);
 		--media-height-xs: var(--media-height-xxs);
 	}
 
@@ -1088,18 +1100,6 @@ what are you even doing? */
 
 	footer .legal > div p:first-of-type {
 		margin-right: var(--padding-xs);
-	}
-
-	h1 {
-		font-size: 3rem;
-	}
-	
-	h2 {
-		font-size: 2rem;
-	}
-	
-	h3 {
-		font-size: 1.5rem;
 	}
 
 	nav > div {
@@ -1143,7 +1143,6 @@ what are you even doing? */
 	}
 
 	section.collection > div {
-		column-gap: var(--padding-m);
 		grid-template-columns: 1fr 1fr;
 	}
 
@@ -1236,7 +1235,6 @@ what are you even doing? */
 	}
 
 	section.collection > div {
-		column-gap: var(--padding-m);
 		grid-template-columns: 1fr;
 	}
 
@@ -1266,26 +1264,17 @@ what are you even doing? */
 @media (prefers-color-scheme: dark) {
 
 	:root {
-		--color-element-background-primary: #141414;
-		--color-element-background-primary-alternate: #141414FE;
-		--color-element-background-secondary: #3D322E40;
-		--color-element-background-secondary-alternate: #3D322E40;
-		--color-element-background-tertiary: #141414BF;
-		--color-element-label-primary: #FAFEFD;
-		--color-element-label-primary-alternate: #FAFEFDFE;
-		--color-element-label-secondary: #FAFEFDBF;
-		--color-element-label-secondary-alternate: #C2CDD1;
-		--color-element-separator: #C2CDD180;
+		--color-element-background-primary: var(--color-system-dark-primary);
+		--color-element-background-secondary: var(--color-system-dark-secondary);
+		--color-element-background-tertiary: var(--color-system-dark-tertiary);
+		--color-element-background-transparent: var(--color-system-dark-secondary-transparent);
+		--color-element-foreground-primary: var(--color-system-light-primary);
+		--color-element-foreground-secondary: var(--color-system-light-tertiary);
+		--color-element-link: var(--color-system-blue);
 	}
 
-	::selection {
-		color: var(--color-element-background-primary-alternate);
-		background: var(--color-element-label-primary-alternate);
-	}
-	
-	::-moz-selection {
-		color: var(--color-element-background-primary-alternate);
-		background: var(--color-element-label-primary-alternate);
+	body {
+		background-image: url("/-assets/images/texture-dark.webp");
 	}
 	
 	img.color-adjustable {
@@ -1329,8 +1318,8 @@ what are you even doing? */
 
 @keyframes section-animation {
 	from {
-		opacity: 0;
-		scale: 0.8;
+		opacity: 0.9;
+		scale: 0.9;
 	}
 	to {
 		opacity: 1;
@@ -1359,8 +1348,8 @@ what are you even doing? */
 
 @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
 
-	nav.blurred {
-		background-color: var(--color-element-background-tertiary);
+	nav {
+		background-color: var(--color-element-background-transparent);
 	}
 
 }

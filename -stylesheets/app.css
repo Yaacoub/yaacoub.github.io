@@ -81,7 +81,7 @@ section.highlights > div p {
 }
 
 section.highlights hr {
-	border-width: 0 1px var(--padding-xxs) 1px;
+	border-width: 0 var(--border-width) var(--border-width) var(--border-width);
 	margin-bottom: var(--padding-s);
 }
 

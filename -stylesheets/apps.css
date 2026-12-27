@@ -11,7 +11,7 @@ body:has(> nav .nav-item.has-submenu.suppress-hover:hover) nav.picker {
 }
 
 nav.picker {
-	background-color: var(--color-element-background-secondary-alternate);
+	background-color: var(--color-system-dark-secondary);
 	height: calc(var(--nav-height, var(--nav-default-height)) * 2.5);
 	overflow: auto;
 	transition: height var(--transition-time), opacity var(--transition-time);
@@ -26,7 +26,7 @@ nav.picker > div {
 }
 
 nav.picker figure {
-	border-radius: 25%;
+	border-radius: var(--border-radius-app);
 	height: var(--app-icon-size-s);
 	width: var(--app-icon-size-s);
 }
